@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* 全局字号放大：rem 基准 16px → 17px（text-xs≈12.75px、text-sm≈14.9px） */
+    font-size: 17px;
+  }
+
+  :root {
+    color-scheme: light;
+    /* 浅灰白底 #F8FAFC / 深色标题 #0F172A / 主色 #2563EB / 边框 #CBD5E1（加深提对比） / 次要 #64748B */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 14% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 221 83% 53%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* 页面 #0F172A / 卡片 #1E293B；文字与边框整体提亮提高对比 */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 96%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 96%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 21%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 21%;
+    --muted-foreground: 214 26% 79%;
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 26% 31%;
+    --input: 217 26% 31%;
+    --ring: 221 83% 53%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    /* 不用 antialiased：Windows 下会降为灰度抗锯齿导致发虚，保留系统默认次像素渲染更锐利 */
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+/* 滚动条贴近设计风格（浅灰、悬停加深） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}

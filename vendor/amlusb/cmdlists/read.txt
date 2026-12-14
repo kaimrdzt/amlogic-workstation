@@ -1,0 +1,11 @@
+help
+?
+printenv
+bdinfo
+version
+date
+coninfo
+cpu
+echo AUDIT_PROBE_12345
+true
+false

@@ -1,0 +1,12 @@
+# 自主 U-Boot 串口 chainload 模板
+# 先只读确认环境
+printenv
+bdinfo
+# 选择目标加载方式之一:
+# fatload mmc 0 0x1000000 u-boot.emmc
+# loady 0x1000000
+# tftpboot 0x1000000 u-boot.bin
+# store read <part> 0x1000000 <offset> <length>
+# 确认目标镜像已到 0x1000000 后再跳:
+@wait 1
+go 0x1000000

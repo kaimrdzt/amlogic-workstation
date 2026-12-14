@@ -1,0 +1,5 @@
+echo AUDIT_PROBE_12345
+version
+date
+true
+false

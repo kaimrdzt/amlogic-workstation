@@ -1,0 +1,7 @@
+# 跳板相关: go/booti 会改变执行流; 不在无人值守下执行
+printenv
+bdinfo
+store read
+go
+booti
+bootm

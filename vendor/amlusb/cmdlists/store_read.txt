@@ -1,0 +1,8 @@
+# 存储只读/轻状态; 个别命令可能卡住, 需外部超时与串口观察
+store info
+store rom_protect off
+store disprotect key
+nand info
+mmc info
+ubi part
+ubi list

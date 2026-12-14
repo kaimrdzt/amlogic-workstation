@@ -1,0 +1,36 @@
+# 高安 U-Boot 全量候选清单; 默认不要跑 destructive
+printenv
+bdinfo
+version
+date
+coninfo
+cpu
+store info
+store read
+store rom_protect off
+store disprotect key
+nand info
+mmc info
+ubi part
+ubi list
+efuse
+crypto
+aes
+setenv
+saveenv
+go
+booti
+bootm
+tftp
+ping
+mmc
+mw
+cp
+loady
+ums
+dfu
+fastboot
+erase
+reset
+efuse write
+store write
