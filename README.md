@@ -2,6 +2,10 @@
 
 > 🖥️ 晶晨（Amlogic）USB 注入 / 刷机 / 命令审计 —— 桌面工作台
 > 单个便携 exe 📦，复制到任意 Windows 机器即可运行，无需安装！
+>
+> 🔧 **原理一句话**：短接进 ROM（USB `1b8e:c003`）→ 把 DDR 初始化码 + U-Boot **注入设备 RAM** 跑起来 → 得到活的 U-Boot 代理再读写设备。注入只动内存、断电即走、可反复执行；只有明确点"刷写"才真正改写 flash。
+>
+> ⚡ **为什么能打断高安（secure boot）机型"无法打断"的 U-Boot？** 验签管的是"硬盘里存的东西"，管不了"内存里正在跑的东西"：注入走 ROM 的 USB 维修通道（只搬运、不验签），注入的 U-Boot 在验签链之外——没有倒计时、没有自动推进，还能把硬盘上的 U-Boot 读进内存跳过去执行（chainload），从旁边接管启动流程。
 
 [![Electron](https://img.shields.io/badge/Electron-45-blue?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)](https://reactjs.org/)
@@ -35,7 +39,7 @@
 
 ## 🚀 快速开始
 
-1️⃣ 下载 `amlusb-desktop.exe`（Releases 或自行构建）
+1️⃣ 下载 `amlusb-desktop.exe`（仓库克隆后自行构建，或 [恩山论坛帖](https://www.right.com.cn/forum/thread-8501688-1-1.html) 附件中的便携 zip）
 2️⃣ 双击运行 🖱️（便携版，首次启动自动解压）
 3️⃣ 短接设备进 ROM 模式（USB 识别为 `1b8e:c003`）🔧
 4️⃣ 点「刷新状态」→ 绿色徽章即连接成功 ✅
